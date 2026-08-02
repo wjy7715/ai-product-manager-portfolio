@@ -1,0 +1,163 @@
+{
+  "method": "固定离线测试集；关键词答案判定；Top-3 文档召回；无外部模型",
+  "metrics": {
+    "dataset_size": 12,
+    "answer_cases": 11,
+    "refusal_cases": 1,
+    "retrieval_recall_at_3": 1.0,
+    "answer_keyword_accuracy": 1.0,
+    "citation_accuracy": 1.0,
+    "refusal_accuracy": 1.0
+  },
+  "details": [
+    {
+      "id": "q01",
+      "question": "工作三年的员工一年有几天年假？",
+      "retrieval_pass": true,
+      "answer_pass": true,
+      "citation_pass": true,
+      "answer": "员工连续工作满一年后享有带薪年假。累计工龄满1年不满10年的，每年5天；满10年不满20年的，每年10天；满20年的，每年15天。",
+      "top_docs": [
+        "HR-001",
+        "HR-001",
+        "HR-001"
+      ]
+    },
+    {
+      "id": "q02",
+      "question": "两天的假需要提前多久申请？",
+      "retrieval_pass": true,
+      "answer_pass": true,
+      "citation_pass": true,
+      "answer": "请假1天以内须至少提前1个工作日在OA提交；连续请假2天及以上须至少提前3个工作日提交，并由直属负责人审批。紧急情况应先口头报备，并在返岗后1个工作日内补办手续。",
+      "top_docs": [
+        "HR-001",
+        "HR-004",
+        "OPS-005"
+      ]
+    },
+    {
+      "id": "q03",
+      "question": "年假可以结转到什么时候？",
+      "retrieval_pass": true,
+      "answer_pass": true,
+      "citation_pass": true,
+      "answer": "当年度未使用的年假最多可结转5天，结转年假须在次年3月31日前使用，逾期自动失效。",
+      "top_docs": [
+        "HR-001",
+        "HR-001",
+        "HR-004"
+      ]
+    },
+    {
+      "id": "q04",
+      "question": "费用发生后多久内要报销？",
+      "retrieval_pass": true,
+      "answer_pass": true,
+      "citation_pass": true,
+      "answer": "员工应在费用发生后30个自然日内提交报销。每年12月发生的费用最迟应在次年1月15日前提交。",
+      "top_docs": [
+        "FIN-002",
+        "FIN-002",
+        "FIN-002"
+      ]
+    },
+    {
+      "id": "q05",
+      "question": "餐饮发票需要附什么？",
+      "retrieval_pass": true,
+      "answer_pass": true,
+      "citation_pass": true,
+      "answer": "报销须提供合法有效的电子或纸质发票，发票抬头应为星云科技有限公司。餐饮发票还须附消费明细；发票遗失时应提交情况说明并经部门负责人和财务负责人审批。",
+      "top_docs": [
+        "FIN-002",
+        "FIN-002",
+        "OPS-005"
+      ]
+    },
+    {
+      "id": "q06",
+      "question": "6000元报销需要谁审批？",
+      "retrieval_pass": true,
+      "answer_pass": true,
+      "citation_pass": true,
+      "answer": "报销须提供合法有效的电子或纸质发票，发票抬头应为星云科技有限公司。餐饮发票还须附消费明细；发票遗失时应提交情况说明并经部门负责人和财务负责人审批。",
+      "top_docs": [
+        "FIN-002",
+        "FIN-002",
+        "FIN-002"
+      ]
+    },
+    {
+      "id": "q07",
+      "question": "办公密码至少多少位？",
+      "retrieval_pass": true,
+      "answer_pass": true,
+      "citation_pass": true,
+      "answer": "办公账号密码长度不得少于12位，必须包含大小写字母、数字和特殊字符。密码每90天更新一次，不得与最近5次使用的密码相同。",
+      "top_docs": [
+        "IT-003",
+        "HR-004",
+        "IT-003"
+      ]
+    },
+    {
+      "id": "q08",
+      "question": "设备丢失后多久联系IT？",
+      "retrieval_pass": true,
+      "answer_pass": true,
+      "citation_pass": true,
+      "answer": "公司数据不得存储在个人网盘或未经批准的移动存储设备中。设备遗失后应在30分钟内联系IT服务台并向直属负责人报告。",
+      "top_docs": [
+        "IT-003",
+        "IT-003",
+        "HR-001"
+      ]
+    },
+    {
+      "id": "q09",
+      "question": "在家办公每月最多几天？",
+      "retrieval_pass": true,
+      "answer_pass": true,
+      "citation_pass": true,
+      "answer": "转正员工因特殊情况可申请临时远程办公，每月原则上不超过4个工作日。试用期员工和涉及现场操作的岗位原则上不适用。",
+      "top_docs": [
+        "HR-004",
+        "HR-004",
+        "IT-003"
+      ]
+    },
+    {
+      "id": "q10",
+      "question": "远程办公几点前签到？",
+      "retrieval_pass": true,
+      "answer_pass": true,
+      "citation_pass": true,
+      "answer": "远程办公须至少提前1个工作日在OA申请并经直属负责人批准。员工应在9:30前完成线上签到，并在工作时间保持即时通讯工具在线。",
+      "top_docs": [
+        "HR-004",
+        "HR-004",
+        "IT-003"
+      ]
+    },
+    {
+      "id": "q11",
+      "question": "调休的有效期是多久？",
+      "retrieval_pass": true,
+      "answer_pass": true,
+      "citation_pass": true,
+      "answer": "经批准的加班按实际时长计入调休余额。调休最小申请单位为0.5天，有效期为加班发生之日起6个月，逾期失效。",
+      "top_docs": [
+        "OPS-005",
+        "OPS-005",
+        "HR-001"
+      ]
+    },
+    {
+      "id": "q12",
+      "question": "公司的宠物补贴是多少？",
+      "refusal_pass": true,
+      "answer": "知识库中没有足够依据回答该问题，请补充信息或转人工确认。"
+    }
+  ]
+}

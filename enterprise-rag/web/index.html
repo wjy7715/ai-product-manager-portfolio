@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>星云智库</title>
+  <style>
+    :root{--ink:#172033;--muted:#657086;--brand:#3155d9;--bg:#f3f6fb;--line:#dfe5ef;--good:#147d64}*{box-sizing:border-box}
+    body{margin:0;font:15px/1.65 system-ui,"Microsoft YaHei",sans-serif;color:var(--ink);background:var(--bg)}
+    header{height:64px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 5vw;gap:12px}.logo{width:34px;height:34px;border-radius:10px;background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:800}
+    main{max-width:1120px;margin:28px auto;padding:0 20px;display:grid;grid-template-columns:1fr 300px;gap:22px}.panel{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 28px #2440700b}
+    .chat{min-height:650px;display:flex;flex-direction:column}.hero{padding:40px 42px 20px}.hero h1{font-size:28px;margin:0 0 6px}.hero p{color:var(--muted);margin:0}.examples{display:flex;gap:8px;flex-wrap:wrap;padding:18px 42px}.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 12px;cursor:pointer;color:#41506b}
+    #conversation{padding:0 42px;flex:1}.message{margin:16px 0;padding:16px 18px;border-radius:14px;background:#f6f8fc}.message.user{background:#eaf0ff;margin-left:18%}.meta{font-size:12px;color:var(--muted);margin-top:10px}.cite{display:inline-block;color:var(--brand);background:#edf1ff;border-radius:6px;padding:3px 7px;margin:5px 5px 0 0}
+    form{margin:22px 30px 30px;border:1px solid var(--line);border-radius:14px;display:flex;padding:8px;background:#fff}input{flex:1;border:0;outline:0;padding:10px;font-size:15px}button[type=submit]{border:0;background:var(--brand);color:#fff;border-radius:10px;padding:0 20px;cursor:pointer}
+    aside{padding:22px}.tag{font-size:12px;color:var(--good);background:#e8f7f2;padding:4px 8px;border-radius:7px}.doc{border-top:1px solid var(--line);padding:13px 0}.doc b{display:block;font-size:14px}.doc span{font-size:12px;color:var(--muted)}
+    @media(max-width:780px){main{grid-template-columns:1fr}.hero,#conversation,.examples{padding-left:22px;padding-right:22px}aside{display:none}}
+  </style>
+</head>
+<body>
+<header><div class="logo">N</div><b>星云智库</b><span style="color:#8a94a7">企业制度问答</span></header>
+<main>
+  <section class="panel chat">
+    <div class="hero"><span class="tag">答案可追溯</span><h1>你好，需要查询什么制度？</h1><p>我会从已审核的企业文档中检索依据；资料不足时会明确拒答。</p></div>
+    <div class="examples"><button class="chip">年假可以结转到什么时候？</button><button class="chip">6000元报销需要谁审批？</button><button class="chip">远程办公几点前签到？</button></div>
+    <div id="conversation"></div>
+    <form id="ask"><input id="question" autocomplete="off" placeholder="输入关于休假、报销、信息安全等问题…"><button type="submit">发送</button></form>
+  </section>
+  <aside class="panel"><h3>已接入知识</h3><p style="color:var(--muted);font-size:13px">5 份已审核制度 · 12 个知识单元</p><div id="docs"></div></aside>
+</main>
+<script>
+const conv=document.querySelector('#conversation'),input=document.querySelector('#question');
+document.querySelectorAll('.chip').forEach(x=>x.onclick=()=>{input.value=x.textContent;input.focus()});
+fetch('/api/docs').then(r=>r.json()).then(rows=>{const seen=new Set;document.querySelector('#docs').innerHTML=rows.filter(x=>!seen.has(x.doc_id)&&seen.add(x.doc_id)).map(x=>`<div class="doc"><b>${x.title}</b><span>${x.doc_id} · ${x.source.split('/')[1]}</span></div>`).join('')});
+document.querySelector('#ask').onsubmit=async e=>{e.preventDefault();const q=input.value.trim();if(!q)return;conv.insertAdjacentHTML('beforeend',`<div class="message user">${q}</div>`);input.value='';const pending=document.createElement('div');pending.className='message';pending.textContent='正在检索已审核知识…';conv.appendChild(pending);const res=await fetch('/api/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q})});const data=await res.json();pending.innerHTML=`<div>${data.answer}</div><div class="meta">置信度：${data.confidence} · 检索到 ${data.retrieved.length} 个知识单元</div>${data.citations.map(c=>`<span class="cite">${c.label}</span>`).join('')}`;pending.scrollIntoView({behavior:'smooth'})};
+</script>
+</body></html>

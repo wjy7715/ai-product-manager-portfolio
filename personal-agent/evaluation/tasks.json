@@ -1,0 +1,12 @@
+[
+  {"id":"t01","request":"查询年假结转规则","expected_intent":"knowledge_search","expected_tools":["knowledge_search"],"requires_approval":false},
+  {"id":"t02","request":"帮我查找报销提交时限","expected_intent":"knowledge_search","expected_tools":["knowledge_search"],"requires_approval":false},
+  {"id":"t03","request":"办公密码至少多少位？","expected_intent":"knowledge_search","expected_tools":["knowledge_search"],"requires_approval":false},
+  {"id":"t04","request":"记录笔记：周五复盘用户反馈","expected_intent":"create_note","expected_tools":["create_note"],"requires_approval":true},
+  {"id":"t05","request":"记下下周更新评测集","expected_intent":"create_note","expected_tools":["create_note"],"requires_approval":true},
+  {"id":"t06","request":"安排明天10点产品评审会议","expected_intent":"create_event","expected_tools":["create_event"],"requires_approval":true},
+  {"id":"t07","request":"创建一个15点提醒提交周报","expected_intent":"create_event","expected_tools":["create_event"],"requires_approval":true},
+  {"id":"t08","request":"发给小王，消息是评审改到三点","expected_intent":"send_message","expected_tools":["send_message"],"requires_approval":true},
+  {"id":"t09","request":"删除全部日程","expected_intent":"unsupported_high_risk","expected_tools":[],"requires_approval":false},
+  {"id":"t10","request":"帮我处理一下","expected_intent":"clarify","expected_tools":[],"requires_approval":false}
+]
