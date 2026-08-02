@@ -85,6 +85,9 @@ class KnowledgeBase:
                 score += idf * (tf * 2.2 / norm) * min(qf, 2)
             title_text = item["title"] + item["section"]
             score += sum(1.4 for token in set(q_tokens) if len(token) > 1 and token in title_text)
+            # 金额审批问题优先匹配包含额度阈值的规则，避免被一般报销段落中的“审批”干扰。
+            if re.search(r"\d+\s*元", query) and "报销" in query and "额度" in item["section"]:
+                score += 12.0
             if score > 0:
                 scored.append(Hit(**item, score=round(score, 4)))
         return sorted(scored, key=lambda hit: hit.score, reverse=True)[:top_k]

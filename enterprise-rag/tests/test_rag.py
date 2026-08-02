@@ -28,6 +28,11 @@ class RagTests(unittest.TestCase):
     def test_synonym_query(self):
         self.assertEqual(self.kb.search("居家办公怎么签到")[0].doc_id, "HR-004")
 
+    def test_amount_question_selects_approval_section(self):
+        result = self.kb.answer("6000元报销需要谁审批？")
+        self.assertEqual(result["retrieved"][0]["section"], "审批额度")
+        self.assertIn("超过5000元", result["answer"])
+
 
 if __name__ == "__main__":
     unittest.main()

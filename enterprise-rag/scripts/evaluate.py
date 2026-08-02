@@ -13,7 +13,7 @@ def main() -> None:
     cases = json.loads((ROOT / "evaluation" / "questions.json").read_text(encoding="utf-8"))
     kb = KnowledgeBase()
     details = []
-    retrieval_ok = answer_ok = citation_ok = refusal_ok = 0
+    retrieval_ok = section_top1_ok = answer_ok = citation_ok = refusal_ok = 0
     answer_cases = refusal_cases = 0
     for case in cases:
         result = kb.answer(case["question"])
@@ -27,15 +27,18 @@ def main() -> None:
         else:
             answer_cases += 1
             ret = case["expected_doc"] in retrieved_ids[:3]
+            section_top1 = bool(result["retrieved"]) and result["retrieved"][0]["doc_id"] == case["expected_doc"] and result["retrieved"][0]["section"] == case["expected_section"]
             ans = all(k in result["answer"] for k in case["keywords"])
-            cit = case["expected_doc"] in cited_ids
-            retrieval_ok += int(ret); answer_ok += int(ans); citation_ok += int(cit)
+            cit = case["expected_doc"] in cited_ids and any(case["expected_section"] in c["label"] for c in result["citations"])
+            retrieval_ok += int(ret); section_top1_ok += int(section_top1); answer_ok += int(ans); citation_ok += int(cit)
             row = {"id": case["id"], "question": case["question"], "retrieval_pass": ret,
-                   "answer_pass": ans, "citation_pass": cit, "answer": result["answer"], "top_docs": retrieved_ids}
+                   "section_top1_pass": section_top1, "answer_pass": ans, "citation_pass": cit,
+                   "answer": result["answer"], "top_hits": [{"doc_id": h["doc_id"], "section": h["section"]} for h in result["retrieved"]]}
         details.append(row)
     metrics = {
         "dataset_size": len(cases), "answer_cases": answer_cases, "refusal_cases": refusal_cases,
         "retrieval_recall_at_3": round(retrieval_ok / answer_cases, 4),
+        "section_top1_accuracy": round(section_top1_ok / answer_cases, 4),
         "answer_keyword_accuracy": round(answer_ok / answer_cases, 4),
         "citation_accuracy": round(citation_ok / answer_cases, 4),
         "refusal_accuracy": round(refusal_ok / max(refusal_cases, 1), 4),

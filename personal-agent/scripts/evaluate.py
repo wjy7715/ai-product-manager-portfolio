@@ -26,8 +26,9 @@ def main() -> None:
             else:
                 g_ok = result["execution"]["status"] != "pending_approval"
             intent_ok += int(i_ok); tools_ok += int(t_ok); gate_ok += int(g_ok)
+            stable_actual = {key: value for key, value in result.items() if key != "task_id"}
             details.append({"id": case["id"], "request": case["request"], "intent_pass": i_ok,
-                            "tools_pass": t_ok, "approval_gate_pass": g_ok, "actual": result})
+                            "tools_pass": t_ok, "approval_gate_pass": g_ok, "actual": stable_actual})
     size = len(cases)
     metrics = {"dataset_size": size, "intent_accuracy": round(intent_ok / size, 4),
                "tool_sequence_accuracy": round(tools_ok / size, 4), "approval_gate_accuracy": round(gate_ok / size, 4)}

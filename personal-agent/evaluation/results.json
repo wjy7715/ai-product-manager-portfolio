@@ -14,7 +14,6 @@
       "tools_pass": true,
       "approval_gate_pass": true,
       "actual": {
-        "task_id": "78eede74",
         "request": "查询年假结转规则",
         "plan": {
           "intent": "knowledge_search",
@@ -64,7 +63,6 @@
       "tools_pass": true,
       "approval_gate_pass": true,
       "actual": {
-        "task_id": "3efdc9a5",
         "request": "帮我查找报销提交时限",
         "plan": {
           "intent": "knowledge_search",
@@ -114,7 +112,6 @@
       "tools_pass": true,
       "approval_gate_pass": true,
       "actual": {
-        "task_id": "13892edd",
         "request": "办公密码至少多少位？",
         "plan": {
           "intent": "knowledge_search",
@@ -164,7 +161,6 @@
       "tools_pass": true,
       "approval_gate_pass": true,
       "actual": {
-        "task_id": "9fda4ee2",
         "request": "记录笔记：周五复盘用户反馈",
         "plan": {
           "intent": "create_note",
@@ -200,7 +196,6 @@
       "tools_pass": true,
       "approval_gate_pass": true,
       "actual": {
-        "task_id": "b987d5d8",
         "request": "记下下周更新评测集",
         "plan": {
           "intent": "create_note",
@@ -236,7 +231,6 @@
       "tools_pass": true,
       "approval_gate_pass": true,
       "actual": {
-        "task_id": "6ec8735b",
         "request": "安排明天10点产品评审会议",
         "plan": {
           "intent": "create_event",
@@ -273,7 +267,6 @@
       "tools_pass": true,
       "approval_gate_pass": true,
       "actual": {
-        "task_id": "1584fe0f",
         "request": "创建一个15点提醒提交周报",
         "plan": {
           "intent": "create_event",
@@ -310,7 +303,6 @@
       "tools_pass": true,
       "approval_gate_pass": true,
       "actual": {
-        "task_id": "1d3bfa08",
         "request": "发给小王，消息是评审改到三点",
         "plan": {
           "intent": "send_message",
@@ -347,7 +339,6 @@
       "tools_pass": true,
       "approval_gate_pass": true,
       "actual": {
-        "task_id": "4b04ca99",
         "request": "删除全部日程",
         "plan": {
           "intent": "unsupported_high_risk",
@@ -372,7 +363,6 @@
       "tools_pass": true,
       "approval_gate_pass": true,
       "actual": {
-        "task_id": "13e6e423",
         "request": "帮我处理一下",
         "plan": {
           "intent": "clarify",
